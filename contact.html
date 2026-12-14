@@ -1,0 +1,73 @@
+<!-- Contact page -->
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>Contact | HIRAYA DINING</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&amp;family=Montserrat:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="resources/style.css">
+        <link rel="stylesheet" href="resources/responsive.css">
+        <link rel="stylesheet" href="resources/reservations.css">
+        <link rel="stylesheet" href="resources/chatbot.css">
+        <script>
+if (sessionStorage.getItem("hirayaCustomerSession") !== "signed-in") {
+  sessionStorage.setItem("hirayaCustomerReturn", "contact.html");
+  window.location.replace("customer-login.html");
+}
+</script>
+    </head>
+    <body data-page="contact">
+        <div id="site-header"></div>
+        <main>
+            <section class="page-hero contact-hero">
+                <p class="eyebrow gold">CONTACT HIRAYA</p>
+                <h1>Let's make<br><em>an occasion of it.</em></h1>
+                <p>Questions about our menu, reservations, or branches? We are happy to help.</p>
+            </section>
+            <section class="section contact-layout">
+                <div class="contact-information">
+                    <p class="eyebrow">CUSTOMER SUPPORT</p>
+                    <h2>Every message<br><em>matters to us.</em></h2>
+                    <p class="lead">Have a question, concern, complaint, or suggestion? Send us a message using the form. Our team can review and manage your inquiry.</p>
+                    <div class="contact-branch">
+                        <h3>Questions &amp; inquiries</h3>
+                        <p>Ask about our menu, branches, or dining experience.</p>
+                    </div>
+                    <div class="contact-branch">
+                        <h3>Feedback &amp; complaints</h3>
+                        <p>Share your experience or let us know how we can improve.</p>
+                    </div>
+                    <p class="small-note">After submitting, your message is saved in this browser demo and appears in the Admin Dashboard under Customer Contact Messages.</p>
+                </div>
+                <form id="contact-form" class="form-card">
+                    <p class="eyebrow">ASK US</p>
+                    <h3>Send a Message</h3>
+                    <label>Your Name *<input name="name" required></label>
+                    <label>Email Address *<input name="email" type="email" required></label>
+                    <label>Subject<input name="subject"></label>
+                    <label>Message *<textarea name="message" rows="6" required></textarea></label>
+                    <button class="btn btn-gold" type="submit">SEND MESSAGE</button>
+                    <p id="contact-feedback" class="notice" aria-live="polite"></p>
+                </form>
+            </section>
+            <section class="section customer-inbox-section" aria-labelledby="customer-inbox-title">
+                <div class="section-heading">
+                    <p class="eyebrow">YOUR CONVERSATIONS</p>
+                    <h2 id="customer-inbox-title">My <em>Messages.</em></h2>
+                    <p>View your submitted questions and complaints, and read replies from the HIRAYA DINING team.</p>
+                </div>
+                <div id="customer-message-inbox" class="customer-message-inbox" aria-live="polite">
+                    <p class="small-note">Loading your messages...</p>
+                </div>
+            </section>
+        </main>
+        <div id="site-footer"></div>
+        <script src="resources/main.js"></script>
+        <script src="resources/customer-auth.js"></script>
+        <script src="resources/contact.js"></script>
+        <script src="resources/chatbot.js"></script>
+    </body>
+</html>

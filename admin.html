@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>Admin Reservations | HIRAYA DINING</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&amp;family=Montserrat:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="resources/style.css">
+        <link rel="stylesheet" href="resources/responsive.css">
+        <link rel="stylesheet" href="resources/admin.css">
+    </head>
+    <body data-page="admin">
+        <div id="site-header"></div>
+        <main>
+            <section class="page-hero">
+                <p class="eyebrow gold">ADMINISTRATION</p>
+                <h1>Manage <em>Reservations.</em></h1>
+                <p>Keep guest bookings organized and up to date.</p>
+            </section>
+            <section class="section admin-section">
+                <div class="admin-topline">
+                    <div>
+                        <p class="eyebrow">ADMIN CONTROL</p>
+                        <h2>Reservation management</h2>
+                    </div>
+                    <div class="admin-top-actions"><button id="admin-logout" class="btn btn-dark" type="button">LOG OUT</button></div>
+                </div>
+                <div class="admin-summary-grid">
+                    <article><span>Total bookings</span><strong id="summary-total">0</strong></article>
+                    <article><span>Pending</span><strong id="summary-pending">0</strong></article>
+                    <article><span>Confirmed</span><strong id="summary-confirmed">0</strong></article>
+                    <article><span>Completed</span><strong id="summary-completed">0</strong></article>
+                </div>
+                <section class="admin-inquiries-panel" aria-labelledby="admin-inquiries-title">
+                    <div class="admin-record-heading">
+                        <div>
+                            <p class="eyebrow">CUSTOMER CONTACT MESSAGES</p>
+                            <h3 id="admin-inquiries-title">Questions &amp; Complaints</h3>
+                            <p class="small-note">All messages submitted through the Contact page appear here. Review each message and update its status.</p>
+                        </div>
+                        <span id="admin-inquiry-count" class="notice">0 messages</span>
+                    </div>
+                    <div class="admin-tools"><input id="admin-inquiry-search" type="search" placeholder="Search name, email, subject, or message..." aria-label="Search customer messages"><select id="admin-inquiry-filter" aria-label="Filter customer messages"><option value="all">All messages</option><option value="New">New</option><option value="In Progress">In Progress</option><option value="Replied">Replied</option><option value="Resolved">Resolved</option></select></div>
+                    <div id="admin-inquiry-list" class="admin-inquiry-list" aria-live="polite">
+                        <p class="small-note">No customer messages yet.</p>
+                    </div>
+                </section>
+                <div class="admin-record-heading">
+                    <div>
+                        <p class="eyebrow">CUSTOMER BOOKINGS</p>
+                        <h3>Reservation records</h3>
+                    </div>
+                    <span id="admin-record-count" class="notice">0 records</span>
+                </div>
+                <div class="admin-tools"><input id="admin-search" type="search" placeholder="Search by customer or reference..." aria-label="Search reservations"><select id="admin-status-filter" aria-label="Filter by status"><option value="all">All statuses</option><option>Pending</option><option>Confirmed</option><option>Completed</option><option>Cancelled</option><option>Deleted by admin</option></select></div>
+                <div class="admin-table-wrap">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Reference</th>
+                                <th>Customer</th>
+                                <th>Branch</th>
+                                <th>Date & Time</th>
+                                <th>Guests</th>
+                                <th>Table</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-reservation-list">
+                            <tr>
+                                <td colspan="8">No customer reservations yet.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="admin-help">Review customer-submitted reservations, update booking details or status, assign tables, and remove cancelled records when needed.</p>
+            </section>
+        </main>
+        <div id="admin-booking-modal" class="admin-modal hidden" role="dialog" aria-modal="true" aria-labelledby="admin-modal-title">
+            <div class="admin-modal-card">
+                <button type="button" id="admin-modal-close" class="admin-modal-close" aria-label="Close">×</button>
+                <p class="eyebrow">RESERVATION UPDATE</p>
+                <h2 id="admin-modal-title">Edit reservation</h2>
+                <p class="admin-modal-subtitle">Update the customer’s booking details below.</p>
+                <form id="admin-booking-form">
+                    <div class="admin-modal-grid">
+                        <label>Customer name<input name="name" required></label>
+                        <label>Mobile number<input name="mobile" required></label>
+                        <label>Email address<input name="email" type="email" required></label>
+                        <label>Branch<select name="branch" required><option value="">Choose branch</option><option>Hiraya Dining — Vermosa, Cavite</option><option>Hiraya Dining — BGC</option></select></label>
+                        <label>Reservation date<input name="date" type="date" required></label>
+                        <label>Reservation time<input name="time" type="time" required></label>
+                        <label>Number of guests<input name="guests" type="number" min="1" max="12" required></label>
+                        <label>Assigned table<select name="table" required><option value="">Choose table</option><option>Table 01</option><option>Table 02</option><option>Table 03</option><option>Table 04</option><option>Table 05</option><option>Table 06</option><option>Table 07</option><option>Table 08</option><option>Table 09</option><option>Table 10</option></select></label>
+                    </div>
+                    <div class="admin-modal-actions"><button type="button" id="admin-modal-cancel" class="btn btn-outline">CANCEL</button><button type="submit" class="btn btn-gold" id="admin-save-button">SAVE CHANGES</button></div>
+                    <p id="admin-form-feedback" class="small-note" aria-live="polite"></p>
+                </form>
+            </div>
+        </div>
+        <div id="site-footer"></div>
+        <script src="resources/main.js"></script>
+        <script src="resources/auth.js"></script>
+        <script src="resources/admin.js"></script>
+    </body>
+</html>

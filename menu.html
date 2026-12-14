@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>Menu | HIRAYA DINING</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&amp;family=Montserrat:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="resources/style.css">
+        <link rel="stylesheet" href="resources/responsive.css">
+        <link rel="stylesheet" href="resources/reservations.css">
+        <link rel="stylesheet" href="resources/chatbot.css">
+    </head>
+    <body data-page="menu">
+        <div id="site-header"></div>
+        <main>
+            <section class="page-hero menu-hero">
+                <p class="eyebrow gold">THE HIRAYA MENU</p>
+                <h1>Filipino roots.<br><em>New expressions.</em></h1>
+                <p>Filipino favorites, refreshing drinks, and sweet finishes for every gathering.</p>
+            </section>
+            <!-- Menu section: branch selector, food/drink tabs, filters, and item cards. -->
+            <section class="section menu-shell">
+                <div class="menu-controls">
+                    <div class="switcher"><button class="active" data-menu-type="food">FOOD</button><button data-menu-type="drinks">DRINKS</button></div>
+                    <input id="menu-search" type="search" placeholder="Search the menu..." aria-label="Search menu">
+                </div>
+                <div id="menu-categories" class="category-tabs"></div>
+                <div id="menu-grid" class="menu-grid"></div>
+                <p class="image-note"></p>
+            </section>
+            <div id="menu-modal" class="modal hidden">
+                <div class="modal-card">
+                    <button class="modal-close" aria-label="Close">×</button>
+                    <div id="menu-modal-content"></div>
+                </div>
+            </div>
+        </main>
+        <div id="site-footer"></div>
+        <script src="resources/main.js"></script>
+        <script src="resources/menu.js"></script>
+        <script src="resources/chatbot.js"></script>
+    </body>
+</html>

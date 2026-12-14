@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>Customer Login | HIRAYA DINING</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&amp;family=Montserrat:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="resources/style.css">
+        <link rel="stylesheet" href="resources/responsive.css">
+    </head>
+    <body data-page="customer-login">
+        <div id="site-header"></div>
+        <main>
+            <section class="page-hero login-hero">
+                <p class="eyebrow gold">WELCOME TO HIRAYA DINING</p>
+                <h1>Customer <em>Login.</em></h1>
+                <p>Sign in before making a reservation or sending us a message.</p>
+            </section>
+            <section class="section login-section">
+                <div class="login-copy">
+                    <p class="eyebrow">YOUR DINING JOURNEY</p>
+                    <h2>A warm welcome<br><em>starts here.</em></h2>
+                    <p>You can explore our Home, About, Menu, and Reviews pages without signing in. Login is only needed for reservations and Contact form submissions.</p>
+                </div>
+                <form id="customer-login-form" class="form-card login-card">
+                    <p class="eyebrow">CUSTOMER ACCESS</p>
+                    <h3 id="customer-auth-heading">Customer login</h3>
+                    <div class="auth-switch" role="group" aria-label="Choose account action">
+      <button class="btn btn-dark" type="button" id="show-customer-login">LOG IN</button>
+      <button class="btn btn-gold" type="button" id="show-customer-register">CREATE ACCOUNT</button>
+    </div>
+                    <label id="customer-name-field">Full Name<input name="name" autocomplete="name" placeholder="Your full name"></label>
+                    <label>Email Address<input name="email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+                    <label>Password<input name="password" type="password" minlength="6" autocomplete="current-password" placeholder="At least 6 characters" required></label>
+                    <button class="btn btn-gold btn-full" type="submit" id="customer-auth-submit">CREATE ACCOUNT</button>
+                    <p id="customer-login-feedback" class="notice" aria-live="polite">After creating your account, log in with your email and password to continue.</p>
+                </form>
+            </section>
+        </main>
+        <div id="site-footer"></div>
+        <script src="resources/main.js"></script>
+        <script src="resources/customer-auth.js"></script>
+    </body>
+</html>
