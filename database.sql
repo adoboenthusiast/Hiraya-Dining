@@ -1,0 +1,61 @@
+CREATE DATABASE IF NOT EXISTS hiraya_dining CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE hiraya_dining;
+CREATE TABLE customers (
+ id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY, name VARCHAR(120) NOT NULL,
+ email VARCHAR(190) NOT NULL UNIQUE, password_hash VARCHAR(255) NOT NULL,
+ is_active TINYINT(1) NOT NULL DEFAULT 1, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+CREATE TABLE admins (
+ id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY, email VARCHAR(190) NOT NULL UNIQUE,
+ password_hash VARCHAR(255) NOT NULL, is_active TINYINT(1) NOT NULL DEFAULT 1,
+ created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+CREATE TABLE branches (
+ id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY, name VARCHAR(150) NOT NULL UNIQUE,
+ address VARCHAR(255) NULL, is_active TINYINT(1) NOT NULL DEFAULT 1
+) ENGINE=InnoDB;
+CREATE TABLE dining_tables (
+ id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY, branch_id BIGINT UNSIGNED NULL,
+ table_name VARCHAR(40) NOT NULL, capacity TINYINT UNSIGNED NOT NULL,
+ is_active TINYINT(1) NOT NULL DEFAULT 1,
+ FOREIGN KEY(branch_id) REFERENCES branches(id) ON DELETE SET NULL
+) ENGINE=InnoDB;
+CREATE TABLE reservations (
+ id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY, reference VARCHAR(40) NOT NULL UNIQUE,
+ customer_id BIGINT UNSIGNED NOT NULL, customer_name VARCHAR(120) NOT NULL,
+ mobile VARCHAR(30) NOT NULL, email VARCHAR(190) NOT NULL, branch VARCHAR(150) NOT NULL,
+ reservation_date DATE NOT NULL, reservation_time TIME NOT NULL, guests TINYINT UNSIGNED NOT NULL,
+ table_name VARCHAR(40) NOT NULL, details_json JSON NULL,
+ status ENUM('Pending','Confirmed','Rejected','Completed','Cancelled','Deleted by admin') NOT NULL DEFAULT 'Pending',
+ created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+ FOREIGN KEY(customer_id) REFERENCES customers(id)
+) ENGINE=InnoDB;
+CREATE TABLE reservation_history (
+ id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY, reservation_id BIGINT UNSIGNED NOT NULL,
+ event_type VARCHAR(30) NOT NULL, message TEXT NOT NULL, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+ FOREIGN KEY(reservation_id) REFERENCES reservations(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+CREATE TABLE contact_messages (
+ id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY, customer_id BIGINT UNSIGNED NOT NULL,
+ subject VARCHAR(180) NOT NULL DEFAULT 'General inquiry', message TEXT NOT NULL,
+ status ENUM('New','In Progress','Replied','Resolved') NOT NULL DEFAULT 'New',
+ created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+ FOREIGN KEY(customer_id) REFERENCES customers(id)
+) ENGINE=InnoDB;
+CREATE TABLE message_replies (
+ id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY, message_id BIGINT UNSIGNED NOT NULL,
+ admin_id BIGINT UNSIGNED NOT NULL, message TEXT NOT NULL,
+ created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+ FOREIGN KEY(message_id) REFERENCES contact_messages(id) ON DELETE CASCADE,
+ FOREIGN KEY(admin_id) REFERENCES admins(id)
+) ENGINE=InnoDB;
+INSERT INTO branches(name) VALUES ('Hiraya Dining — Vermosa, Cavite'),('Hiraya Dining — Bonifacio Global City');
+
+-- Ten physical tables for each branch (capacity follows the website table plan).
+INSERT INTO dining_tables(branch_id,table_name,capacity)
+SELECT b.id, t.table_name, t.capacity FROM branches b CROSS JOIN (
+ SELECT 'Table 01' table_name,2 capacity UNION ALL SELECT 'Table 02',2 UNION ALL
+ SELECT 'Table 03',4 UNION ALL SELECT 'Table 04',4 UNION ALL SELECT 'Table 05',4 UNION ALL
+ SELECT 'Table 06',4 UNION ALL SELECT 'Table 07',8 UNION ALL SELECT 'Table 08',8 UNION ALL
+ SELECT 'Table 09',12 UNION ALL SELECT 'Table 10',12
+) t;
