@@ -1,0 +1,158 @@
+/* Reservation layout, pre-order checklist, totals, receipt, and print styles. */ /* Reservation-specific refinements */ .reservation-layout {
+    grid-template-columns:.75fr 1.25fr;
+    align-items:start
+}
+
+.reservation-intro {
+    position:sticky;
+    top:120px
+}
+
+.reservation-intro h2 {
+    font-size:58px
+}
+
+.reserve-hero {
+    background:linear-gradient(90deg,#17271f,#17271fe8),url("https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600&q=85") center/cover
+}
+
+.preorder-head {
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    align-items:center
+}
+
+.preorder-head h4 {
+    font:600 22px var(--serif)
+}
+
+@media(max-width:900px) {
+    .reservation-layout {
+        grid-template-columns:1fr
+    }
+
+    .reservation-intro {
+        position:static
+    }
+
+}
+
+@media print {
+    body * {
+        visibility:hidden!important
+    }
+
+    .receipt,.receipt * {
+        visibility:visible!important
+    }
+
+    .receipt {
+        position:absolute;
+        left:0;
+        top:0;
+        width:100%;
+        box-shadow:none
+    }
+
+    .site-header,.site-footer,#print-receipt {
+        display:none!important
+    }
+
+}
+
+/* Reservation pre-order checklist: checkbox, item name, price, and quantity controls. */ .checklist-menu {
+    display:grid;
+    grid-template-columns:1fr;
+    gap:8px;
+    margin:15px 0
+}
+
+.preorder-check-item {
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) auto auto;
+    gap:12px;
+    align-items:center;
+    background:#f8f6f1;
+    border:1px solid #e3dacb;
+    padding:12px;
+    margin:0!important
+}
+
+.preorder-check-main {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    min-width:0
+}
+
+.preorder-check-main input {
+    width:17px!important;
+    height:17px;
+    margin:0!important;
+    accent-color:#17271f
+}
+
+.preorder-check-main strong {
+    display:block;
+    font-size:11px
+}
+
+.preorder-check-main small {
+    display:block;
+    font-size:9px;
+    color:#8c877d
+}
+
+.preorder-price {
+    font-size:11px;
+    font-weight:700;
+    color:#8a7046;
+    white-space:nowrap
+}
+
+.preorder-quantity {
+    display:flex;
+    align-items:center;
+    gap:8px
+}
+
+.preorder-quantity button {
+    width:27px;
+    height:27px;
+    border:1px solid #c5a46d;
+    background:#17271f;
+    color:#f4f0e7
+}
+
+.preorder-quantity output {
+    min-width:14px;
+    text-align:center;
+    font-size:11px
+}
+
+@media(max-width:600px) {
+    .preorder-check-item {
+        grid-template-columns:1fr auto
+    }
+
+    .preorder-quantity {
+        grid-column:1/-1;
+        justify-content:flex-end
+    }
+
+}
+
+/* Keep receipt actions neat and easy to tap. */ .receipt-actions {
+    display:flex;
+    justify-content:center;
+    gap:12px;
+    flex-wrap:wrap
+}
+
+@media(max-width:600px) {
+    .receipt-actions .btn {
+        width:100%
+    }
+
+}
