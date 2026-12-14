@@ -1,51 +1,52 @@
 <!doctype html>
 <html lang="en">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width,initial-scale=1">
-        <title>Admin Login | HIRAYA DINING</title>
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&amp;family=Montserrat:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
-        <link rel="stylesheet" href="resources/style.css">
-        <link rel="stylesheet" href="resources/responsive.css">
-    </head>
-    <body data-page="admin-login">
-        <div id="site-header"></div>
-        <main>
-            <section class="page-hero login-hero">
-                <p class="eyebrow gold">RESTRICTED ACCESS</p>
-                <h1>HIRAYA <em>Admin.</em></h1>
-                <p>Authorized restaurant administrator access only.</p>
-            </section>
-            <section class="section login-section">
-                <div class="login-copy">
-                    <p class="eyebrow">ADMIN ACCESS</p>
-                    <h2>Manage reservations<br><em>with care.</em></h2>
-                    <p>Sign in to view and manage reservation records. This portal is for the project administrator only.</p>
-                    <div class="demo-credentials">
-      <strong>Administrator credentials</strong>
-      <span>Email: admin@hiraya.com</span>
-      <span>Password: HirayaAdmin24!</span>
-    </div>
-                </div>
-                <form id="admin-login-form" class="form-card login-card">
-                    <p class="eyebrow">ADMINISTRATOR LOGIN</p>
-                    <h3>Sign in</h3>
-                    <label>Admin Email
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin Login | HIRAYA DINING</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="resources/style.css">
+<link rel="stylesheet" href="resources/responsive.css">
+</head>
+
+<body data-page="admin-login">
+<div id="site-header"></div>
+
+<main>
+<section class="page-hero login-hero">
+  <p class="eyebrow gold">RESTRICTED ACCESS</p>
+  <h1>HIRAYA <em>Admin.</em></h1>
+  <p>Authorized restaurant administrator access only.</p>
+</section>
+
+<section class="section login-section">
+  <div class="login-copy">
+    <p class="eyebrow">ADMIN ACCESS</p>
+    <h2>Manage reservations<br><em>with care.</em></h2>
+    <p>Sign in to view and manage reservation records. This portal is for the project administrator only.</p>
+  </div>
+
+  <form id="admin-login-form" class="form-card login-card">
+    <p class="eyebrow">ADMINISTRATOR LOGIN</p>
+    <h3>Sign in</h3>
+    <label>Admin Email
       <input type="email" name="email" autocomplete="username" placeholder="Admin email" required>
     </label>
-                    <label>Password
+
+    <label>Password
       <input type="password" name="password" autocomplete="current-password" placeholder="Password" required>
     </label>
-                    <button class="btn btn-gold btn-full" type="submit">ADMIN LOGIN</button>
-                    <p id="admin-login-feedback" class="notice" aria-live="polite">Please enter your administrator credentials.</p>
-                    <p class="small-note"></p>
-                </form>
-            </section>
-        </main>
-        <div id="site-footer"></div>
-        <script src="resources/main.js"></script>
-        <script src="resources/auth.js"></script>
-    </body>
+    
+    <button class="btn btn-gold btn-full" type="submit">ADMIN LOGIN</button>
+    <p id="admin-login-feedback" class="notice" aria-live="polite">Please enter your administrator credentials.</p>
+    <p class="small-note"></p>
+  </form>
+</section>
+</main>
+<div id="site-footer"></div>
+<script src="resources/main.js"></script>
+<script src="resources/auth.js"></script>
+</body>
 </html>
