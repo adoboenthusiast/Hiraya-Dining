@@ -1,4 +1,7 @@
-function () {
+// HIRAYA DINING CHATBOT ASSISTANT
+
+(function () {
+
 
     const shell = document.createElement("div");
 
@@ -39,12 +42,15 @@ function () {
 
 
 
+
     const panel = shell.querySelector(".chat-panel");
     const launch = shell.querySelector(".chat-launch");
     const closeButton = shell.querySelector(".chat-head button");
 
     const choices = shell.querySelector("#chat-choices");
     const message = shell.querySelector("#chat-message");
+
+
 
 
     const topics = [
@@ -132,6 +138,7 @@ function () {
 
 
 
+
         const openButton = document.createElement("button");
 
         openButton.type = "button";
@@ -187,4 +194,4 @@ function () {
 
     home();
 
-}
+})();
