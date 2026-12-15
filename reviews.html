@@ -8,10 +8,10 @@
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&amp;family=Montserrat:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
-        <link rel="stylesheet" href="resources/style.css">
-        <link rel="stylesheet" href="resources/responsive.css">
-        <link rel="stylesheet" href="resources/reservations.css">
-        <link rel="stylesheet" href="resources/chatbot.css">
+        <link rel="stylesheet" href="styles.css">
+        <link rel="stylesheet" href="responsive.css">
+        <link rel="stylesheet" href="reservations.css">
+        <link rel="stylesheet" href="chatbot.css">
     </head>
     <body data-page="reviews">
         <div id="site-header"></div>
@@ -23,13 +23,28 @@
             </section>
             <section class="section">
                 <div class="review-stats">
-                    <div><strong id="average-rating">—</strong><span>AVERAGE RATING</span></div>
-                    <div><strong id="review-count">0</strong><span>CUSTOMER REVIEWS</span></div>
-                    <div><strong>5★</strong><span>RATING SCALE</span></div>
+                    <div>
+                        <strong id="average-rating">—</strong>
+                        <span>AVERAGE RATING</span>
+                    </div>
+                    <div>
+                        <strong id="review-count">0</strong>
+                        <span>CUSTOMER REVIEWS</span>
+                    </div>
+                    <div>
+                        <strong>5★</strong>
+                        <span>RATING SCALE</span>
+                    </div>
                 </div>
                 <div id="rating-bars" class="rating-bars"></div>
                 <div class="review-filter">
-                    <label>Filter by branch <select id="review-filter"><option value="all">All Branches</option><option value="Vermosa">Vermosa</option><option value="BGC">BGC</option></select></label>
+                    <label>Filter by branch 
+                        <select id="review-filter">
+                        <option value="all">All Branches</option>
+                        <option value="Vermosa">Vermosa</option>
+                        <option value="BGC">BGC</option>
+                    </select>
+                    </label>
                 </div>
                 <div id="review-list" class="review-list"></div>
                 <p class="image-note">Reviews shown here are submitted by visitors and saved in this browser. No reviews are preloaded.</p>
@@ -41,8 +56,21 @@
                 </div>
                 <form id="review-form" class="form-card">
                     <label>Customer Name *<input name="name" required></label>
-                    <label>Branch Visited *<select name="branch" required><option value="">Select branch</option><option>Vermosa</option><option>BGC</option></select></label>
-                    <label>Rating *<select name="rating" required><option value="">Choose rating</option><option value="5">5 — Excellent</option><option value="4">4 — Very good</option><option value="3">3 — Good</option><option value="2">2 — Fair</option><option value="1">1 — Poor</option></select></label>
+                    <label>Branch Visited *<select name="branch" required>
+                        <option value="">Select branch</option>
+                        <option>Vermosa</option>
+                        <option>BGC</option>
+                    </select>
+                    </label>
+                    <label>Rating *<select name="rating" required>
+                        <option value="">Choose rating</option>
+                        <option value="5">5 — Excellent</option>
+                        <option value="4">4 — Very good</option>
+                        <option value="3">3 — Good</option>
+                        <option value="2">2 — Fair</option>
+                        <option value="1">1 — Poor</option>
+                    </select>
+                    </label>
                     <label>Visit Date (optional)<input type="date" name="date"></label>
                     <label>Written Review *<textarea name="review" rows="4" required></textarea></label>
                     <button class="btn btn-gold" type="submit">SUBMIT SAMPLE REVIEW</button>
@@ -51,8 +79,9 @@
             </section>
         </main>
         <div id="site-footer"></div>
-        <script src="resources/main.js"></script>
-        <script src="resources/reviews.js"></script>
-        <script src="resources/chatbot.js"></script>
+        <script src="main.js"></script>
+        <script src="reviews.js"></script>
+        <script src="chatbot.js"></script>
     </body>
 </html>
+
