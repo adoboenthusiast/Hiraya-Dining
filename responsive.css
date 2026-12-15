@@ -1,650 +1,209 @@
-/* Tablet and mobile responsive layouts for all website pages. */ /* Responsive layouts */ @media(max-width:900px) {
-    .site-header {
-        height:75px;
-        padding:0 5vw
-    }
+/* Reservation layout, pre-order checklist, totals, receipt, and print styles. */
 
-    .nav-toggle {
-        display:block
-    }
-
-    .nav-links {
-        display:none;
-        position:absolute;
-        top:75px;
-        left:0;
-        right:0;
-        background:var(--forest);
-        padding:25px;
-        flex-direction:column;
-        align-items:stretch;
-        gap:18px
-    }
-
-    .nav-links.open {
-        display:flex
-    }
-
-    .nav-links a {
-        padding:8px
-    }
-
-    .intro-grid,.split-section,.heritage-grid,.contact-layout,.reservation-layout,.review-form-section,.image-text {
-        grid-template-columns:1fr;
-        gap:35px
-    }
-
-    .dish-grid,.menu-grid {
-        grid-template-columns:repeat(2,1fr)
-    }
-
-    .feature-band {
-        grid-template-columns:1fr
-    }
-
-    .feature-image {
-        min-height:350px
-    }
-
-    .feature-copy {
-        padding:9vw
-    }
-
-    .branch-grid {
-        grid-template-columns:1fr 1fr
-    }
-
-    .section {
-        padding:75px 7vw
-    }
-
-    .page-hero {
-        min-height:380px
-    }
-
-    .footer-top {
-        flex-direction:column
-    }
-
-    .image-text img {
-        height:350px
-    }
-
-    .image-text div {
-        padding:8vw
-    }
-
+/* Main reservation layout */
+.reservation-layout {
+    grid-template-columns: .75fr 1.25fr;
+    align-items: start;
 }
 
-@media(max-width:600px) {
-    body {
-        font-size:13px
-    }
-
-    .brand {
-        font-size:25px
-    }
-
-    .hero {
-        min-height:690px;
-        padding:12vw 7vw
-    }
-
-    .hero h1 {
-        font-size:68px
-    }
-
-    .hero-tag {
-        font-size:19px
-    }
-
-    .section {
-        padding:65px 6vw
-    }
-
-    .section h2 {
-        font-size:47px
-    }
-
-    .dish-grid,.branch-grid,.menu-grid,.review-list {
-        grid-template-columns:1fr
-    }
-
-    .dish-card img {
-        height:250px
-    }
-
-    .branch-card {
-        min-height:380px
-    }
-
-    .page-hero {
-        padding:75px 7vw;
-        min-height:350px
-    }
-
-    .page-hero h1 {
-        font-size:62px
-    }
-
-    .menu-controls {
-        align-items:stretch;
-        flex-direction:column
-    }
-
-    .menu-controls input {
-        width:100%
-    }
-
-    .category-tabs {
-        margin:20px 0
-    }
-
-    .form-card {
-        padding:22px
-    }
-
-    .form-grid {
-        grid-template-columns:1fr
-    }
-
-    .check-grid {
-        grid-template-columns:1fr 1fr
-    }
-
-    .preorder-menu {
-        grid-template-columns:1fr
-    }
-
-    .review-stats {
-        padding:22px 8px
-    }
-
-    .review-stats strong {
-        font-size:32px
-    }
-
-    .footer-links {
-        gap:14px
-    }
-
-    .footer-bottom {
-        flex-direction:column;
-        gap:8px
-    }
-
-    .photo-strip {
-        grid-template-columns:1fr 1fr
-    }
-
-    .photo-strip img {
-        height:180px
-    }
-
-    .photo-strip img:last-child {
-        display:none
-    }
-
-    .receipt {
-        padding:22px
-    }
-
-    .rating-bar {
-        grid-template-columns:32px 1fr 25px
-    }
-
+.reservation-intro {
+    position: sticky;
+    top: 120px;
 }
 
-/* Keep the branch selector easy to use on small screens. */ @media(max-width:600px) {
-    .branch-menu-select {
-        align-items:stretch;
-        flex-direction:column
-    }
-
-    .branch-menu-select select {
-        width:100%;
-        min-width:0
-    }
-
+.reservation-intro h2 {
+    font-size: 58px;
 }
 
-/* Cross-device layout: preserve the same visual hierarchy while fluidly fitting each screen. */ html,body {
-    width:100%;
-    max-width:100%;
-    overflow-x:hidden
+.reserve-hero {
+    background:
+        linear-gradient(90deg, #17271f, #17271fe8),
+        url("https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600&q=85")
+        center/cover;
 }
 
-main,section,header,footer {
-    min-width:0
+/* Pre-order heading */
+.preorder-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: center;
 }
 
-img,video,iframe {
-    max-width:100%
+.preorder-head h4 {
+    font: 600 22px var(--serif);
 }
 
-button,.btn {
-    max-width:100%;
-    white-space:normal
+/* Pre-order menu cards */
+#preorder-menu.checklist-menu {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin: 18px 0 24px;
+    align-items: stretch;
 }
 
-input,select,textarea {
-    max-width:100%;
-    min-width:0
+#preorder-menu .preorder-check-item {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+    min-width: 0;
+    min-height: 126px;
+    margin: 0;
+    padding: 16px;
+    background: #f8f6f1;
+    border: 1px solid #e3dacb;
+    border-radius: 8px;
 }
 
-.hero h1,.page-hero h1,.section h2 {
-    overflow-wrap:break-word
+/* Checkbox and item information */
+#preorder-menu .preorder-item-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    min-width: 0;
 }
 
-.site-header {
-    gap:18px
+#preorder-menu .preorder-item-top input[type="checkbox"] {
+    flex: 0 0 17px;
+    width: 17px;
+    height: 17px;
+    margin: 2px 0 0;
+    accent-color: #17271f;
 }
 
-.nav-links {
-    min-width:0
+#preorder-menu .preorder-item-info {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+    margin: 0;
+    color: #30291f;
+    font-size: 12px;
+    line-height: 1.4;
+    letter-spacing: 0;
+    overflow-wrap: anywhere;
+    cursor: pointer;
 }
 
-.nav-links>a {
-    white-space:nowrap
+#preorder-menu .preorder-item-info strong {
+    font-size: 13px;
+    font-weight: 700;
 }
 
-.footer-top,.footer-bottom {
-    gap:22px
+#preorder-menu .preorder-item-info small {
+    color: #8c877d;
+    font-size: 10px;
+    font-weight: 400;
 }
 
-.admin-table-wrap {
-    max-width:100%;
-    overflow-x:auto
+/* Price and quantity controls */
+#preorder-menu .preorder-item-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 10px;
+    border-top: 1px solid #e7dfd3;
 }
 
-@media (min-width:901px) and (max-width:1200px) {
-     .site-header {
-        padding:0 3vw
-    }
-
-    .nav-links {
-        gap:clamp(10px,1.5vw,20px)
-    }
-
-    .nav-links a {
-        font-size:9px;
-        letter-spacing:1px
-    }
-
-    .brand {
-        font-size:27px
-    }
-
-    .hero {
-        padding:7vw
-    }
-
-    .section {
-        padding:90px 7vw
-    }
-
-    .page-hero {
-        padding:85px 7vw
-    }
-
-    .admin-section {
-        padding-left:4vw;
-        padding-right:4vw
-    }
-
+#preorder-menu .preorder-price {
+    color: #8a7046;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
 }
 
-@media (max-width:900px) {
-     .site-header {
-        height:74px;
-        padding:0 5vw
-    }
-
-    .nav-toggle {
-        display:block;
-        flex:0 0 auto
-    }
-
-    .nav-links {
-        display:none;
-        position:absolute;
-        top:74px;
-        left:0;
-        right:0;
-        max-height:calc(100vh - 74px);
-        overflow-y:auto;
-        background:var(--forest);
-        padding:22px 5vw 28px;
-        flex-direction:column;
-        align-items:stretch;
-        gap:10px
-    }
-
-    .nav-links.open {
-        display:flex
-    }
-
-    .nav-links>a {
-        display:flex;
-        width:100%;
-        align-items:center;
-        justify-content:center;
-        white-space:normal;
-        text-align:center;
-        padding:12px
-    }
-
-    .nav-links .btn {
-        width:100%
-    }
-
-    .hero {
-        min-height:min(760px,calc(100svh - 74px));
-        padding:9vw 7vw
-    }
-
-    .hero h1 {
-        font-size:clamp(54px,9vw,88px);
-        line-height:.9
-    }
-
-    .page-hero {
-        min-height:clamp(290px,42vw,390px);
-        padding:70px 7vw
-    }
-
-    .page-hero h1 {
-        font-size:clamp(48px,8vw,82px);
-        line-height:.92
-    }
-
-    .section {
-        padding:clamp(55px,8vw,85px) 7vw
-    }
-
-    .intro-grid,.split-section,.heritage-grid,.contact-layout,.reservation-layout,.review-form-section,.image-text {
-        grid-template-columns:minmax(0,1fr);
-        gap:32px
-    }
-
-    .dish-grid,.menu-grid {
-        grid-template-columns:repeat(2,minmax(0,1fr))
-    }
-
-    .branch-grid {
-        grid-template-columns:repeat(2,minmax(0,1fr))
-    }
-
-    .feature-band {
-        grid-template-columns:1fr
-    }
-
-    .feature-image {
-        min-height:clamp(260px,45vw,380px)
-    }
-
-    .feature-copy {
-        padding:8vw
-    }
-
-    .image-text img {
-        height:clamp(260px,45vw,380px)
-    }
-
-    .form-grid {
-        grid-template-columns:repeat(2,minmax(0,1fr))
-    }
-
-    .admin-summary-grid {
-        grid-template-columns:repeat(2,minmax(0,1fr))
-    }
-
-    .admin-section {
-        width:100%;
-        padding-left:5vw;
-        padding-right:5vw
-    }
-
-    .admin-table {
-        min-width:900px
-    }
-
-    .footer-top {
-        flex-direction:column
-    }
-
+#preorder-menu .preorder-quantity {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
 }
 
-@media (max-width:600px) {
-     body {
-        font-size:13px
+#preorder-menu .preorder-quantity button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 1px solid #c5a46d;
+    border-radius: 4px;
+    background: #17271f;
+    color: #f4f0e7;
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+#preorder-menu .preorder-quantity button:hover {
+    background: #8a7046;
+}
+
+#preorder-menu .preorder-quantity output {
+    min-width: 16px;
+    color: #30291f;
+    font-size: 12px;
+    text-align: center;
+}
+
+/* Receipt actions */
+.receipt-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+/* Tablet and smaller screens */
+@media (max-width: 900px) {
+    .reservation-layout {
+        grid-template-columns: 1fr;
     }
 
-    .site-header {
-        height:68px;
-        padding:0 5vw
+    .reservation-intro {
+        position: static;
     }
+}
 
-    .nav-links {
-        top:68px;
-        max-height:calc(100svh - 68px)
+/* Mobile layout */
+@media (max-width: 700px) {
+    #preorder-menu.checklist-menu {
+        grid-template-columns: 1fr;
     }
+}
 
-    .brand {
-        font-size:24px;
-        letter-spacing:3px
-    }
-
-    .brand small {
-        font-size:8px
-    }
-
-    .hero {
-        min-height: min(700px,calc(100svh - 68px));
-        padding:16vw 7vw
-    }
-
-    .hero h1 {
-        font-size:clamp(43px,11vw,64px);
-        line-height:.94;
-        letter-spacing:1px
-    }
-
-    .hero-tag {
-        font-size:18px;
-        margin:25px 0
-    }
-
-    .hero-note {
-        margin-top:28px
-    }
-
-    .page-hero {
-        min-height:300px;
-        padding:62px 7vw
-    }
-
-    .page-hero h1 {
-        font-size:clamp(42px,11vw,60px);
-        letter-spacing:1px;
-        line-height:.95;
-        margin:18px 0
-    }
-
-    .section {
-        padding:58px 6vw
-    }
-
-    .section h2 {
-        font-size:clamp(35px,9vw,47px)
-    }
-
-    .dish-grid,.branch-grid,.menu-grid,.review-list {
-        grid-template-columns:minmax(0,1fr)
-    }
-
-    .dish-card img {
-        height:clamp(210px,65vw,280px)
-    }
-
-    .branch-card {
-        min-height:340px
-    }
-
-    .menu-card img {
-        height:clamp(190px,58vw,250px)
-    }
-
-    .menu-controls {
-        align-items:stretch;
-        flex-direction:column
-    }
-
-    #menu-search,.preorder-head input {
-        width:100%;
-        min-width:0
-    }
-
-    .category-tabs {
-        margin:18px 0
-    }
-
-    .category-tabs button {
-        padding:11px 14px
-    }
-
-    .form-card {
-        padding:20px
-    }
-
-    .form-grid,.admin-modal-grid {
-        grid-template-columns:minmax(0,1fr)
-    }
-
-    .check-grid {
-        grid-template-columns:repeat(2,minmax(0,1fr))
-    }
-
-    .preorder-menu {
-        grid-template-columns:1fr
-    }
-
-    .preorder-check-item {
-        grid-template-columns:minmax(0,1fr) auto
-    }
-
-    .preorder-quantity {
-        grid-column:1/-1;
-        justify-content:flex-end
-    }
-
-    .review-stats {
-        padding:22px 8px
-    }
-
-    .review-stats strong {
-        font-size:30px
-    }
-
-    .footer-links {
-        gap:12px;
-        flex-wrap:wrap
-    }
-
-    .footer-bottom {
-        flex-direction:column;
-        gap:8px
-    }
-
-    .photo-strip {
-        grid-template-columns:repeat(2,minmax(0,1fr))
-    }
-
-    .photo-strip img {
-        height:170px
-    }
-
-    .photo-strip img:last-child {
-        display:none
-    }
-
-    .receipt {
-        padding:20px
-    }
-
+@media (max-width: 600px) {
     .receipt-actions .btn {
-        width:100%
+        width: 100%;
     }
-
-    .rating-bar {
-        grid-template-columns:30px minmax(0,1fr) 25px
-    }
-
-    .admin-summary-grid {
-        grid-template-columns:repeat(2,minmax(0,1fr));
-        gap:10px
-    }
-
-    .admin-summary-grid article {
-        padding:15px
-    }
-
-    .admin-summary-grid strong {
-        font-size:30px
-    }
-
-    .admin-tools,.admin-filters {
-        flex-direction:column;
-        align-items:stretch
-    }
-
-    .admin-tools>* ,.admin-filters>* {
-        width:100%;
-        min-width:0
-    }
-
-    .admin-table {
-        min-width:850px
-    }
-
-    .admin-modal {
-        padding:10px
-    }
-
-    .admin-modal-card {
-        padding:24px 18px
-    }
-
-    .footer-brand {
-        font-size:28px
-    }
-
 }
 
-@media (max-width:380px) {
-     .brand {
-        font-size:21px
+/* Print receipt only */
+@media print {
+    body * {
+        visibility: hidden !important;
     }
 
-    .hero h1 {
-        font-size:42px
+    .receipt,
+    .receipt * {
+        visibility: visible !important;
     }
 
-    .page-hero h1 {
-        font-size:40px
+    .receipt {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        box-shadow: none;
     }
 
-    .btn {
-        padding:12px 16px;
-        font-size:9px
+    .site-header,
+    .site-footer,
+    #print-receipt {
+        display: none !important;
     }
-
-    .check-grid {
-        grid-template-columns:1fr
-    }
-
-    .admin-summary-grid {
-        grid-template-columns:1fr
-    }
-
 }
