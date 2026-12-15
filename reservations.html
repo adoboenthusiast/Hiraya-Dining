@@ -8,10 +8,10 @@
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&amp;family=Montserrat:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
-        <link rel="stylesheet" href="resources/style.css">
-        <link rel="stylesheet" href="resources/responsive.css">
-        <link rel="stylesheet" href="resources/reservations.css">
-        <link rel="stylesheet" href="resources/chatbot.css">
+        <link rel="stylesheet" href="styles.css">
+        <link rel="stylesheet" href="responsive.css">
+        <link rel="stylesheet" href="reservations.css">
+        <link rel="stylesheet" href="chatbot.css">
         <script>
 if (sessionStorage.getItem("hirayaCustomerSession") !== "signed-in") {
   sessionStorage.setItem("hirayaCustomerReturn", "reservations.html");
@@ -32,7 +32,10 @@ if (sessionStorage.getItem("hirayaCustomerSession") !== "signed-in") {
                     <p class="eyebrow">RESERVE WITH HIRAYA</p>
                     <h2>A little planning.<br><em>A lovely evening.</em></h2>
                     <p>Choose a branch, date, time, and table preference. Availability is simulated in this browser and is not shared between customers or devices.</p>
-                    <div class="fee-note"><strong>₱150.00</strong><span>NON-REFUNDABLE RESERVATION FEE</span></div>
+                    <div class="fee-note">
+                        <strong>₱150.00</strong>
+                        <span>NON-REFUNDABLE RESERVATION FEE</span>
+                    </div>
                 </div>
                 <form id="reservation-form" class="form-card">
                     <h3>Your details</h3>
@@ -40,15 +43,38 @@ if (sessionStorage.getItem("hirayaCustomerSession") !== "signed-in") {
                         <label>Full Name *<input name="name" required autocomplete="name"></label>
                         <label>Mobile Number *<input name="mobile" required type="tel" autocomplete="tel"></label>
                         <label>Email Address *<input name="email" required type="email" autocomplete="email"></label>
-                        <label>Branch *<select name="branch" required><option value="">Choose branch</option><option>Hiraya Dining — Vermosa, Cavite</option><option>Hiraya Dining — BGC</option></select></label>
+                        <label>Branch *<select name="branch" required><option value="">Choose branch</option>
+                            <option>Hiraya Dining — Vermosa, Cavite</option>
+                            <option>Hiraya Dining — BGC</option>
+                        </select>
+                        </label>
                         <label>Reservation Date *<input name="date" id="reservation-date" type="date" required></label>
-                        <label>Reservation Time *<select name="time" required><option value="">Choose time</option><option>11:00 AM</option><option>12:00 PM</option><option>1:00 PM</option><option>2:00 PM</option><option>5:00 PM</option><option>6:00 PM</option><option>7:00 PM</option><option>8:00 PM</option><option>9:00 PM</option></select></label>
+                        <label>Reservation Time *<select name="time" required>
+                            <option value="">Choose time</option>
+                            <option>11:00 AM</option>
+                            <option>12:00 PM</option>
+                            <option>1:00 PM</option>
+                            <option>2:00 PM</option>
+                            <option>5:00 PM</option>
+                            <option>6:00 PM</option>
+                            <option>7:00 PM</option>
+                            <option>8:00 PM</option>
+                            <option>9:00 PM</option>
+                        </select>
+                        </label>
                         <label>Number of Guests *<input name="guests" type="number" min="1" max="12" value="2" required></label>
-                        <label>Preferred Table *<select name="table" id="table-select" required><option value="">Select branch first</option></select></label>
+                        <label>Preferred Table *<select name="table" id="table-select" required>
+                            <option value="">Select branch first</option>
+                        </select>
+                        </label>
                     </div>
                     <div id="availability-message" class="notice" aria-live="polite">Select a branch, date, and time to view sample table availability.</div>
                     <div id="alternatives" class="alternatives"></div>
-                    <label>Reservation duration<select name="duration"><option value="2">2 hours</option><option value="3">3 hours</option></select></label>
+                    <label>Reservation duration<select name="duration">
+                        <option value="2">2 hours</option>
+                        <option value="3">3 hours</option>
+                    </select>
+                    </label>
                     <h3>Food allergies</h3>
                     <fieldset>
                         <legend>Do you have any food allergies?</legend>
@@ -105,14 +131,17 @@ if (sessionStorage.getItem("hirayaCustomerSession") !== "signed-in") {
             </section>
             <section id="confirmation" class="section hidden">
                 <div class="receipt" id="receipt"></div>
-                <div class="receipt-actions center"><button id="print-receipt" class="btn btn-dark" type="button">PRINT RECEIPT</button> <button id="done-reservation" class="btn btn-gold" type="button">DONE · NEW RESERVATION</button></div>
+                <div class="receipt-actions center">
+                    <button id="print-receipt" class="btn btn-dark" type="button">PRINT RECEIPT</button> 
+                    <button id="done-reservation" class="btn btn-gold" type="button">DONE · NEW RESERVATION</button>
+                </div>
             </section>
         </main>
         <div id="site-footer"></div>
-        <script src="resources/main.js"></script>
-        <script src="resources/customer-auth.js"></script>
-        <script src="resources/menu.js"></script>
-        <script src="resources/reservations.js"></script>
-        <script src="resources/chatbot.js"></script>
+        <script src="main.js"></script>
+        <script src="customer-auth.js"></script>
+        <script src="menu.js"></script>
+        <script src="reservations.js"></script>
+        <script src="chatbot.js"></script>
     </body>
 </html>
