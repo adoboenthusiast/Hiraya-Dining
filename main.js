@@ -1,4 +1,4 @@
-// Build the same navigation and footer on every page.
+// Same navigation and footer on every page.
 // Shared navigation, footer, mobile menu, and smooth scrolling.
 // Shared navigation, footer, and small site-wide interactions.
 const navItems = [["Home", "index.html"], ["About", "about.html"], ["Menu", "menu.html"], ["Reviews", "reviews.html"], ["Contact", "contact.html"], ["Customer Login", "customer-login.html"], ["Admin Login", "login.html"]];
